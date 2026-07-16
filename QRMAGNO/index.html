@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magno Rewards</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5c6370;
+      --play: #01875f;
+      --play-hover: #016b4c;
+      --store: #111111;
+      --store-hover: #333333;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #eef2f7 0%, #f8fafc 45%, #e8eef5 100%);
+      color: var(--text);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .loading-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 20px;
+      border: 3px solid #dbe3ee;
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-play {
+      background: var(--play);
+    }
+
+    .btn-play:hover {
+      background: var(--play-hover);
+    }
+
+    .btn-store {
+      background: var(--store);
+    }
+
+    .btn-store:hover {
+      background: var(--store-hover);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .card {
+        padding: 48px 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="loading-title">Abriendo Magno Rewards...</p>
+    </div>
+
+    <div id="fallback" class="hidden">
+      <h1>Descarga Magno Rewards</h1>
+      <p>Selecciona la tienda correspondiente a tu dispositivo.</p>
+      <div class="actions">
+        <a
+          class="btn btn-play"
+          href="https://play.google.com/store/apps/details?id=com.brunone.app_magno&pcampaignid=web_share"
+        >
+          Google Play
+        </a>
+        <a
+          class="btn btn-store"
+          href="https://apps.apple.com/mx/app/magno-rewards/id6754827318"
+        >
+          App Store
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var PLAY_URL =
+        "https://play.google.com/store/apps/details?id=com.brunone.app_magno&pcampaignid=web_share";
+      var APP_STORE_URL =
+        "https://apps.apple.com/mx/app/magno-rewards/id6754827318";
+
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIPadOS =
+        navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+      var isIOS =
+        /iPhone|iPad|iPod/i.test(ua) || isIPadOS;
+
+      if (isAndroid) {
+        window.location.replace(PLAY_URL);
+        return;
+      }
+
+      if (isIOS) {
+        window.location.replace(APP_STORE_URL);
+        return;
+      }
+
+      document.getElementById("loading").classList.add("hidden");
+      document.getElementById("fallback").classList.remove("hidden");
+    })();
+  </script>
+</body>
+</html>
