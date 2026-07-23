@@ -3,5 +3,22 @@ services:
     build: .
     container_name: nexup-qrmagno
     ports:
-      - "8080:80"
+      - "3069:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/QRMAGNO/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: nexup-cloudflared
+    command: tunnel --no-autoupdate run --token eyJhIjoiODM0ZTgyOGZkZjJkNzdjYzQ4MjQwNmRjMzRlNDhmZTEiLCJ0IjoiODg1MGJiZDItMTg0NS00ZjA2LWExZDAtM2E4NjY0NTE2ZmM0IiwicyI6Ik0yRmlaamxoWTJVdE56UTBPUzAwWWpCaUxXSmxabUV0WWpVMFlqazVOVGhqTVRZeCJ9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      qrmagno:
+        condition: service_healthy
     restart: unless-stopped
